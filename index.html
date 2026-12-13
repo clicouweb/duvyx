@@ -147,6 +147,15 @@ nav .book:hover{background:var(--gold);color:#000}
  .contact-card small{letter-spacing:.2em}
  .contact-strip .also{letter-spacing:.14em;font-size:.66rem}
 }
+#duo{padding-top:clamp(52px,7vw,80px)}
+.future-call{font-family:'Syncopate',sans-serif;font-weight:700;text-transform:uppercase;text-align:center;
+ font-size:clamp(1.85rem,5.2vw,3.6rem);line-height:1.28;letter-spacing:.06em;color:var(--white);
+ margin:0 auto clamp(40px,5.5vw,58px);max-width:22ch}
+.future-call em{font-style:normal;color:var(--gold)}
+@media(max-width:640px){
+ .future-call{font-size:clamp(1.65rem,8.6vw,2.2rem);letter-spacing:.04em}
+ .future-call span,.future-call em{display:block}
+}
 .divider{display:flex;align-items:center;gap:18px;margin-bottom:34px}
 .divider::before,.divider::after{content:"";height:1px;background:var(--line);flex:1}
 .divider .dot{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.3);position:relative;flex:none}
@@ -389,6 +398,7 @@ footer .credit b{color:var(--gold);font-weight:600;letter-spacing:.24em}
 
 <section id="duo">
   <div class="wrap">
+    <p class="future-call"><span>O Futuro</span> <em>Começa Agora</em></p>
     <div class="divider"><span class="dot"></span></div>
     <div class="duo-grid">
       <div class="reveal">
