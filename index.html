@@ -119,21 +119,34 @@ nav .book:hover{background:var(--gold);color:#000}
 @keyframes scroll{to{transform:translateX(-50%)}}
 
 .contact-strip{border-bottom:1px solid var(--line);background:var(--black);padding:34px 0 38px}
-.contact-strip .wrap{display:grid;grid-template-columns:1fr 1fr 1.22fr;gap:16px}
-.contact-card{display:flex;align-items:center;gap:18px;border:1px solid var(--gold-soft);padding:22px 26px;background:var(--coal);transition:border-color .25s,background .25s;min-height:88px}
+.contact-strip .wrap{display:grid;grid-template-columns:1.15fr 1.05fr 1.1fr;gap:14px}
+.contact-card{display:flex;align-items:center;gap:14px;border:1px solid var(--gold-soft);padding:22px 20px;background:var(--coal);transition:border-color .25s,background .25s;min-height:88px;min-width:0}
 .contact-card:hover{border-color:var(--gold);background:#141310}
-.contact-card .ic{flex:none;width:52px;height:52px;border:1px solid var(--gold-soft);border-radius:50%;display:grid;place-items:center;color:var(--gold)}
-.contact-card .ic svg{width:24px;height:24px}
-.contact-card small{display:block;font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
-.contact-card strong{font-family:'Syncopate';font-size:clamp(.95rem,2.6vw,1.25rem);letter-spacing:.06em;font-weight:700;color:var(--white);overflow-wrap:anywhere}
-.contact-card.mail strong{font-family:'Archivo',system-ui,sans-serif;font-size:clamp(.9rem,1.35vw,1rem);letter-spacing:.01em;font-weight:600}
-@media(min-width:901px){.contact-card.mail strong{white-space:nowrap}}
+.contact-card .ic{flex:none;width:48px;height:48px;border:1px solid var(--gold-soft);border-radius:50%;display:grid;place-items:center;color:var(--gold)}
+.contact-card .ic svg{width:23px;height:23px}
+.contact-card>span:nth-child(2){min-width:0}
+.contact-card small{display:block;font-size:.6rem;letter-spacing:.26em;text-transform:uppercase;color:var(--dim);margin-bottom:4px;white-space:nowrap}
+.contact-card strong{display:block;font-family:'Syncopate';font-size:clamp(.78rem,1.25vw,.95rem);letter-spacing:.02em;font-weight:700;color:var(--white);white-space:nowrap}
+.contact-card.mail strong{font-family:'Archivo',system-ui,sans-serif;font-size:clamp(.78rem,1.15vw,.92rem);letter-spacing:.01em;font-weight:600;white-space:nowrap}
 .contact-card .go{margin-left:auto;color:var(--gold);font-size:1.1rem;flex:none}
-.contact-strip .also{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:center;font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);padding-top:6px}
-.contact-strip .also a{padding:8px 0;transition:color .25s}
+.contact-strip .also{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:center;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);padding-top:6px}
+.contact-strip .also a{padding:8px 0;transition:color .25s;white-space:nowrap}
 .contact-strip .also a:hover{color:var(--gold)}
-.contact-strip .also b{color:var(--white);font-weight:500}
-@media(max-width:900px){.contact-strip .wrap{grid-template-columns:1fr}.contact-card{padding:18px 20px}}
+.contact-strip .also b{color:var(--white);font-weight:500;white-space:nowrap}
+@media(max-width:1080px){
+ .contact-strip .wrap{grid-template-columns:1fr}
+ .contact-card{padding:20px 22px}
+ .contact-card strong{font-size:clamp(.85rem,4.2vw,1.2rem)}
+ .contact-card.mail strong{font-size:clamp(.8rem,4vw,1rem)}
+}
+@media(max-width:480px){
+ .contact-card{padding:18px 16px;gap:12px}
+ .contact-card .ic{width:42px;height:42px}
+ .contact-card .ic svg{width:20px;height:20px}
+ .contact-card .go{display:none}
+ .contact-card small{letter-spacing:.2em}
+ .contact-strip .also{letter-spacing:.14em;font-size:.66rem}
+}
 .divider{display:flex;align-items:center;gap:18px;margin-bottom:34px}
 .divider::before,.divider::after{content:"";height:1px;background:var(--line);flex:1}
 .divider .dot{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.3);position:relative;flex:none}
@@ -254,15 +267,17 @@ h2 em{font-style:normal;color:var(--gold)}
 #booking h2{margin-inline:auto}
 #booking .lead{margin-inline:auto}
 .book-actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:40px}
-.contacts{display:flex;flex-wrap:wrap;gap:12px 38px;justify-content:center;margin-top:44px;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
-.contacts a{padding:10px 0;transition:color .25s;overflow-wrap:anywhere}
+.contacts{display:flex;flex-wrap:wrap;gap:12px 38px;justify-content:center;margin-top:44px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.contacts a{padding:10px 0;transition:color .25s}
 .contacts a:hover{color:var(--gold)}
-.contacts b{color:var(--white);font-weight:500}
+.contacts b{color:var(--white);font-weight:500;white-space:nowrap}
+@media(max-width:480px){.contacts{letter-spacing:.1em;font-size:.68rem;gap:8px 20px}}
 footer{border-top:1px solid var(--line);padding:52px 0 110px;text-align:center}
 footer .logo{width:190px;margin:0 auto 14px}
 footer p{color:var(--dim);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase}
 footer .social{display:flex;gap:28px;justify-content:center;margin:20px 0;flex-wrap:wrap}
-footer .social a{font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;padding:10px 0;color:var(--dim);transition:color .25s;overflow-wrap:anywhere}
+footer .social a{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;padding:10px 0;color:var(--dim);transition:color .25s;white-space:nowrap}
+@media(max-width:480px){footer .social{gap:6px 20px}footer .social a{letter-spacing:.1em;font-size:.66rem}}
 footer .social a:hover{color:var(--gold)}
 footer .credit{margin-top:18px;padding-top:18px;border-top:1px solid var(--line);font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
 footer .credit b{color:var(--gold);font-weight:600;letter-spacing:.24em}
