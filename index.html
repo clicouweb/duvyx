@@ -836,7 +836,7 @@ footer .credit b{color:var(--gold);font-weight:600;letter-spacing:.24em}
   durations.forEach(function(d,i){
     var b=document.createElement('button');
     b.setAttribute('aria-label','Vídeo '+(i+1)+' de '+durations.length+' ('+d+')');
-    b.innerHTML='<img src="assets/videos/poster-'+pad(i+1)+'.jpg" alt="" loading="lazy">';
+    b.innerHTML='<img src="assets/videos/poster-'+pad(i+1)+'.jpg?v=2" alt="" loading="lazy">';
     b.addEventListener('click',function(){goVideo(i)});
     vThumbsBox.appendChild(b);
     vThumbBtns.push(b);
@@ -849,9 +849,9 @@ footer .credit b{color:var(--gold);font-weight:600;letter-spacing:.24em}
     vMain.controls=false;
     vStage.classList.remove('playing');
     var n=pad(vCur+1);
-    vPoster.src='assets/videos/poster-'+n+'.jpg';
+    vPoster.src='assets/videos/poster-'+n+'.jpg?v=2';
     vPoster.alt='Capa do vídeo DUVYX ao vivo '+n;
-    vBackdrop.src='assets/videos/poster-'+n+'.jpg';
+    vBackdrop.src='assets/videos/poster-'+n+'.jpg?v=2';
     vBadge.textContent='DUVYX · '+n+' · '+durations[vCur];
     vPlay.setAttribute('aria-label','Assistir ao vídeo '+n+' com som');
     vMain.setAttribute('aria-label','Vídeo DUVYX ao vivo '+n);
@@ -865,7 +865,7 @@ footer .credit b{color:var(--gold);font-weight:600;letter-spacing:.24em}
     });
   }
   vPlay.addEventListener('click',function(){
-    if(!vMain.getAttribute('src'))vMain.src='assets/videos/duvyx-'+pad(vCur+1)+'.mp4';
+    if(!vMain.getAttribute('src'))vMain.src='assets/videos/duvyx-'+pad(vCur+1)+'.mp4?v=2';
     if(vMain.ended)vMain.currentTime=0;
     vMain.controls=true;
     vStage.classList.add('playing');
